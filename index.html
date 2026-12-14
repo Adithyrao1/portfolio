@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adithya Nanuvala | AI / ML Engineer</title>
+<meta name="description" content="AI/ML engineer and data scientist building LLM multi-agent systems, RAG pipelines and the backend that keeps them reliable.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i><span>Adithya Nanuvala</span></a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <div class="hero">
+    <div class="eyebrow">AI / ML Engineer &middot; Data Scientist</div>
+    <h1>Building LLM systems that <span class="hl">actually ship</span></h1>
+    <p class="lede">I design multi-agent systems, RAG pipelines and the backend plumbing that keeps them fast and reliable. Currently a Data Scientist at DCM Shriram.</p>
+    <div>
+      <a class="btn y" href="#projects">View projects</a>
+      <a class="btn r" href="https://drive.google.com/file/d/1ZmUztlcC47t9LSagfth-M-Nyu4QSzVLA/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" href="https://github.com/Adithyrao1">GitHub</a>
+      <a class="btn b" href="https://linkedin.com/in/adithyananuvala">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="bk stat"><div class="body"><div class="num">86.7%</div><div class="cap">Text-to-SQL execution accuracy (52/60)</div></div></div>
+      <div class="bk b stat"><div class="body"><div class="num">68 &rarr; 90%</div><div class="cap">RAG Hit@3 with hybrid search + reranking</div></div></div>
+      <div class="bk g stat"><div class="body"><div class="num">~200&times;</div><div class="cap">faster sample bulk-load ETL</div></div></div>
+      <div class="bk y stat"><div class="body"><div class="num">18 &rarr; 2%</div><div class="cap">malformed LLM responses, via Pydantic schemas</div></div></div>
+    </div>
+  </div>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience">
+    <h2><span>Experience</span></h2>
+    <p class="sub">DCM Shriram, building AI data platforms and multi-agent systems.</p>
+
+    <div class="panel job">
+      <header><h3>Data Scientist</h3><span class="when">Oct 2026 &ndash; Present</span></header>
+      <div class="org">DCM Shriram</div>
+      <ul>
+        <li>Promoted to Data Scientist. Building Nexus, a data platform centralizing R&amp;D data, extending it with agentic/MCP workflows and third-party API integrations into a multi-agent system across data sources; working with the CEO on AI-assisted workflows for deeper insights (e.g., sales data).</li>
+      </ul>
+    </div>
+
+    <div class="panel job">
+      <header><h3>Technical Management Trainee</h3><span class="when">Jul 2025 &ndash; Sep 2026</span></header>
+      <div class="org">DCM Shriram</div>
+
+      <div class="sub-proj" style="border-top:0;margin-top:6px;padding-top:0">
+        <h5>Nexus &ndash; AI Data Platform</h5>
+        <div>
+          <span class="chip y">SQL</span><span class="chip b">Django REST</span><span class="chip r">MCP</span><span class="chip g">AWS SageMaker</span>
+          <span class="chip o">React / TS</span><span class="chip y">Celery</span><span class="chip b">Redis</span><span class="chip g">Docker</span>
+        </div>
+        <ul>
+          <li>Designed and deployed an in-house SNP marker database and architected an AI data platform unifying it with Phenome Networks via BrAPI: ~2M trait observations, ~1.9M plots, 3,400+ trial environments, ~187K germplasm.</li>
+          <li>Built an end-to-end batched bulk-load ETL (5,000-row batches, atomic transactions with rollback): sample load <b>~200&times; faster (6.2s &rarr; 0.03s)</b>, SNP load ~3&times;, total import up to 1.3&times; at ~23k calls/s on 2.4M rows, output verified identical to the legacy pipeline; moved imports to Celery/Redis workers with live progress tracking so uploads no longer block; containerized with Docker Compose.</li>
+          <li>Built an MCP server exposing BrAPI data as LLM tools, including tools that assemble analysis-ready datasets for downstream mixed-model predictions.</li>
+        </ul>
+      </div>
+
+      <div class="sub-proj">
+        <h5>Origin.AI &ndash; Multi-agent Enterprise Platform</h5>
+        <div>
+          <span class="chip r">LangGraph</span><span class="chip b">FAISS</span><span class="chip y">Pydantic</span><span class="chip g">Celery</span>
+          <span class="chip b">Redis</span><span class="chip o">DuckDB</span><span class="chip y">dbt</span><span class="chip g">AWS</span>
+        </div>
+        <ul>
+          <li>Architected a multi-agent LLM platform automating production, inventory and cost tracking with seed traceability across a 4-year cycle.</li>
+          <li>Engineered a LangGraph ReAct Text-to-SQL agent (DeepSeek, 41 tools, MySQL) with read-only guardrails, RBAC via row-level SQL filtering, and streaming; evaluated on a 60-question stratified test set (joins, aggregations, edge cases), reaching <b>86.7% execution accuracy (52/60)</b> and blocking 7/10 adversarial RBAC/safety cases.</li>
+          <li>Developed an SOP RAG retriever combining multi-query FAISS (MiniLM), BM25 hybrid search and reranking, lifting <b>Hit@3 from 68% to 90%</b> and MRR from 0.57 to 0.83 on a 40-question held-out eval set; enforced Pydantic output schemas, cutting malformed/raw-SQL responses from 18% to 2%.</li>
+          <li>Built the LangGraph runtime as a lazily initialized process-level singleton (300ms saved per request) and moved long-running agent tool calls to Celery/Redis (~400ms lower p95 latency).</li>
+          <li>Moved analytics endpoints to a DuckDB/dbt warehouse (dashboard queries ~15s &rarr; ~0.5s, 30&times;).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects">
+    <h2><span>Projects</span></h2>
+    <p class="sub">Two things I built end to end: an LLM agent system and a leakage-aware ML benchmark.</p>
+
+    <!-- ---------- Slack triage ---------- -->
+    <article class="panel case" id="triage">
+      <div class="kicker">Multi-agent system &middot; LLM &middot; RAG</div>
+      <h3>Slack Incident Triage Multi-Agent System</h3>
+      <p class="tagline">A Slack bot that classifies incidents, asks for what is missing, escalates what is serious, and replies from real postmortems.</p>
+      <div>
+        <span class="chip y">Python</span><span class="chip r">LangGraph</span><span class="chip b">FAISS</span><span class="chip g">MLflow</span>
+        <span class="chip o">Slack Bolt</span><span class="chip y">Pydantic</span><span class="chip w">sentence-transformers</span>
+      </div>
+      <p><a class="btn" href="https://github.com/Adithyrao1/slack-triage-agent">View on GitHub</a></p>
+
+      <h4>What it does</h4>
+      <p>Engineers post an incident report in Slack. The agent classifies the root-cause category, then checks whether it knows enough to judge severity: blast radius, duration and data loss. If any are missing it <b>asks in the thread instead of guessing</b>. Once the facts are known, a rubric decides severity. High and critical incidents escalate and tag the on-call owner. Every reply is grounded in a RAG knowledge base of 21 paraphrased postmortems and 7 remediation runbooks.</p>
+
+      <h4>How it routes</h4>
+      <figure class="figure">
+        <svg class="diagram" viewBox="0 0 900 400" role="img" aria-label="Flow diagram of the triage agent with conditional routing">
+          <defs>
+            <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1b1b1b"/></marker>
+          </defs>
+          <!-- edges -->
+          <path class="eg" marker-end="url(#ar)" d="M180 43 L220 43"/>
+          <path class="eg" marker-end="url(#ar)" d="M380 43 L420 43"/>
+          <path class="eg" marker-end="url(#ar)" d="M500 66 L500 140"/>
+          <text class="el" x="508" y="108">all signals known</text>
+          <path class="eg" marker-end="url(#ar)" d="M440 66 L440 100 L210 100 L210 140"/>
+          <text class="el" x="226" y="92">a signal is unknown</text>
+          <path class="eg" marker-end="url(#ar)" d="M580 43 L760 43 L760 140"/>
+          <text class="el" x="768" y="96">classification</text>
+          <text class="el" x="768" y="110">failed</text>
+          <path class="eg" marker-end="url(#ar)" d="M580 163 L680 163"/>
+          <text class="el" x="586" y="155" font-size="10.5">high/critical</text>
+          <path class="eg" marker-end="url(#ar)" d="M500 186 L500 250"/>
+          <text class="el" x="508" y="222">low / medium</text>
+          <path class="eg" marker-end="url(#ar)" d="M760 186 L760 273 L580 273"/>
+          <path class="eg" marker-end="url(#ar)" d="M500 296 L500 340"/>
+          <path class="eg" marker-end="url(#ar)" d="M580 363 L680 363"/>
+          <path class="eg" marker-end="url(#ar)" d="M210 186 L210 250"/>
+
+          <!-- Slack event -->
+          <g><rect x="20" y="25" width="160" height="46" rx="8" fill="#b9bcc2"/><rect x="20" y="20" width="160" height="46" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="100" y="40" text-anchor="middle" fill="#1b1b1b">Slack event</text><text class="ns" x="100" y="56" text-anchor="middle" fill="#1b1b1b">Events API via Bolt</text></g>
+          <!-- Dedupe -->
+          <g><rect x="220" y="25" width="160" height="46" rx="8" fill="#b9bcc2"/><rect x="220" y="20" width="160" height="46" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="300" y="40" text-anchor="middle" fill="#1b1b1b">Dedupe + context</text><text class="ns" x="300" y="56" text-anchor="middle" fill="#1b1b1b">event_id, thread store</text></g>
+          <!-- classify -->
+          <g><rect x="420" y="25" width="160" height="46" rx="8" fill="#003a85"/><rect x="420" y="20" width="160" height="46" rx="8" fill="#0055bf" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="500" y="40" text-anchor="middle" fill="#fff">classify</text><text class="ns" x="500" y="56" text-anchor="middle" fill="#fff">category + 3 signals</text></g>
+          <!-- severity_intake -->
+          <g><rect x="130" y="145" width="160" height="46" rx="8" fill="#b89b00"/><rect x="130" y="140" width="160" height="46" rx="8" fill="#ffd500" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="210" y="160" text-anchor="middle" fill="#1b1b1b">severity_intake</text><text class="ns" x="210" y="176" text-anchor="middle" fill="#1b1b1b">asks for missing facts</text></g>
+          <!-- finalize_severity -->
+          <g><rect x="420" y="145" width="160" height="46" rx="8" fill="#003a85"/><rect x="420" y="140" width="160" height="46" rx="8" fill="#0055bf" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="500" y="160" text-anchor="middle" fill="#fff">finalize_severity</text><text class="ns" x="500" y="176" text-anchor="middle" fill="#fff">applies the rubric</text></g>
+          <!-- escalate -->
+          <g><rect x="680" y="145" width="160" height="46" rx="8" fill="#8f0b0d"/><rect x="680" y="140" width="160" height="46" rx="8" fill="#d01012" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="760" y="160" text-anchor="middle" fill="#fff">escalate</text><text class="ns" x="760" y="176" text-anchor="middle" fill="#fff">tags on-call owner</text></g>
+          <!-- note -->
+          <rect class="dash" x="130" y="250" width="160" height="62" rx="8"/>
+          <text class="ns" x="210" y="270" text-anchor="middle" fill="#1b1b1b">saves the thread,</text>
+          <text class="ns" x="210" y="286" text-anchor="middle" fill="#1b1b1b">waits for the reply,</text>
+          <text class="ns" x="210" y="302" text-anchor="middle" fill="#1b1b1b">re-runs from classify</text>
+          <!-- retrieve -->
+          <g><rect x="420" y="255" width="160" height="46" rx="8" fill="#164d29"/><rect x="420" y="250" width="160" height="46" rx="8" fill="#237841" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="500" y="270" text-anchor="middle" fill="#fff">retrieve</text><text class="ns" x="500" y="286" text-anchor="middle" fill="#fff">FAISS, by category</text></g>
+          <!-- draft -->
+          <g><rect x="420" y="345" width="160" height="46" rx="8" fill="#164d29"/><rect x="420" y="340" width="160" height="46" rx="8" fill="#237841" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="500" y="360" text-anchor="middle" fill="#fff">draft</text><text class="ns" x="500" y="376" text-anchor="middle" fill="#fff">grounded in context</text></g>
+          <!-- reply -->
+          <g><rect x="680" y="345" width="160" height="46" rx="8" fill="#b9bcc2"/><rect x="680" y="340" width="160" height="46" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="2"/>
+             <text class="nt" x="760" y="360" text-anchor="middle" fill="#1b1b1b">Reply in thread</text><text class="ns" x="760" y="376" text-anchor="middle" fill="#1b1b1b">fallback on any error</text></g>
+        </svg>
+        <figcaption>Blue boxes are LLM calls. Escalated incidents still get a retrieved, grounded reply.</figcaption>
+      </figure>
+
+      <h4>What a thread looks like</h4>
+      <div class="slack">
+        <div class="ill">Illustrative example, based on the project README</div>
+        <div class="msg"><div class="av u">E</div><div><b>Engineer</b><span class="who">in #incidents</span><p>prod-api is returning 500s for every customer. Primary Postgres is at max_connections and new connections are being refused.</p></div></div>
+        <div class="msg"><div class="av bot">T</div><div><b>Triage bot</b><span class="who">in thread</span><p>Looks like a <span class="pill">database</span> incident. To set severity I still need: the estimated duration so far, and whether any data was lost.</p></div></div>
+        <div class="msg"><div class="av u">E</div><div><b>Engineer</b><p>about 40 minutes so far, no data loss</p></div></div>
+        <div class="msg"><div class="av bot">T</div><div><b>Triage bot</b><p>Severity <span class="pill">high</span> (global reach, 40 min, no data loss). Tagging the database on-call owner. Then: a short summary, numbered actions from the retrieved runbook, and the similar past incidents it drew from.</p></div></div>
+      </div>
+
+      <h4>Design decisions</h4>
+      <ul>
+        <li><b>Ask, don't guess.</b> Severity needs three signals. Any unknown one routes to a clarifying question and the thread is saved for the reply. Category is never gated on a confidence score.</li>
+        <li><b>Rubric over vibes.</b> A second LLM call decides severity using only the rubric and the known signals, not the tone of the report.</li>
+        <li><b>Category-filtered RAG.</b> Postmortems and runbooks are searched separately, filtered to the classified category, so a reply can show both &ldquo;a similar past incident&rdquo; and &ldquo;the standard remediation procedure&rdquo;.</li>
+        <li><b>Reliable by construction.</b> Every LLM output is validated against a Pydantic schema and retried. Slack redeliveries are dropped by event ID, and any failure still posts a fallback reply, so a thread never hangs.</li>
+        <li><b>Model is config.</b> Any OpenAI-compatible endpoint works. I have run it on DeepSeek and on a local Qwen2.5-7B through Ollama.</li>
+      </ul>
+
+      <h4>Results: category classification</h4>
+      <p>120 labeled reports, 6 categories, written separately from the knowledge base so retrieval cannot see the answers. Every method is one tracked MLflow run.</p>
+      <div class="chart">
+        <div class="barrow"><span>Majority class</span><div class="bricks" style="--c:#a0a5a9;width:17.5%"></div><span>0.175</span></div>
+        <div class="barrow"><span>bge-small + LogReg</span><div class="bricks" style="--c:#0055bf;width:68.8%"></div><span>0.688</span></div>
+        <div class="barrow"><span>MiniLM + LogReg</span><div class="bricks" style="--c:#0055bf;width:70.1%"></div><span>0.701</span></div>
+        <div class="barrow"><span>Qwen2.5-7B zero-shot</span><div class="bricks" style="--c:#d01012;width:72.5%"></div><span>0.725</span></div>
+      </div>
+      <div class="table-wrap"><table>
+        <tr><th>Method</th><th>Accuracy</th><th>Macro-F1</th><th>Evaluation</th></tr>
+        <tr><td>Majority class</td><td>0.175</td><td>0.050</td><td>all rows</td></tr>
+        <tr><td>MiniLM + LogReg</td><td>0.701</td><td>0.702 &plusmn; 0.021</td><td>5-fold CV, 10 seeds</td></tr>
+        <tr><td>bge-small + LogReg</td><td>0.688</td><td>0.686 &plusmn; 0.031</td><td>5-fold CV, 10 seeds</td></tr>
+        <tr class="best"><td>Qwen2.5-7B zero-shot (local)</td><td>0.725</td><td>0.773</td><td>single run</td></tr>
+      </table></div>
+      <div class="callout"><b>Honest read:</b> the LLM leg is one deterministic pass with no seed spread, so it is roughly on par with the embedding baseline, not a clear win. It predicted <code>other</code> for 13 reports (a class absent from the eval set) because the prompt only lists the label names. That is the next experiment.</div>
+      <div class="grid2">
+        <figure class="figure"><img src="assets/mlflow/01-experiment-metric-charts.png" alt="MLflow experiment metric charts" loading="lazy"><figcaption>MLflow: metrics across runs.</figcaption></figure>
+        <figure class="figure"><img src="assets/mlflow/03-compare-runs-metrics-table.png" alt="MLflow compare runs table" loading="lazy"><figcaption>MLflow: side-by-side run comparison.</figcaption></figure>
+      </div>
+
+      <h4>Next</h4>
+      <ul>
+        <li>Prompt variant with a one-line definition per category, scored as a second tracked run.</li>
+        <li>Review the ~20 reports that every model misclassifies, since some labels may be ambiguous.</li>
+        <li>End-to-end severity evaluation and retrieval recall@k.</li>
+        <li>Cloud deployment on AWS with Terraform (planned).</li>
+      </ul>
+    </article>
+
+    <!-- ---------- ADMET ---------- -->
+    <article class="panel case" id="admet">
+      <div class="kicker">Machine learning &middot; Cheminformatics &middot; Live demo</div>
+      <h3>Leakage-Aware ML Benchmark for ADMET Prediction</h3>
+      <p class="tagline">Classical ML baselines for blood-brain-barrier penetration and Ames mutagenicity, built so the scores can be trusted.</p>
+      <div>
+        <span class="chip y">Python</span><span class="chip b">scikit-learn</span><span class="chip r">XGBoost</span><span class="chip g">RDKit</span>
+        <span class="chip o">SHAP</span><span class="chip y">Streamlit</span><span class="chip w">pytest</span>
+      </div>
+      <p>
+        <a class="btn r" href="https://admet-ml-5v6qexr4ewgr7h63vvuhhx.streamlit.app/">Open live demo</a>
+        <a class="btn" href="https://github.com/Adithyrao1/admet-ml">View on GitHub</a>
+      </p>
+
+      <h4>What it is</h4>
+      <p>A benchmark of four classifiers on two TDC endpoints, BBB_Martins (1,975 molecules) and AMES (7,255 molecules), using 2,048-bit Morgan fingerprints plus 217 RDKit descriptors. Hyperparameters are tuned with <code>RandomizedSearchCV</code> inside the training split only, and every result is the mean &plusmn; std over three seeds.</p>
+
+      <h4>Why the numbers are trustworthy</h4>
+      <ul>
+        <li><b>Scaffold splits</b> (the TDC protocol) next to random splits, so you can see how much a model really generalizes to new chemistry.</li>
+        <li><b>Leakage controls:</b> imputation and scaling live inside the scikit-learn <code>Pipeline</code>, molecules are de-duplicated on canonical SMILES before splitting, the decision threshold is chosen on validation only, and the test set is scored once.</li>
+        <li><b>Metrics chosen on purpose:</b> ROC-AUC and MCC lead, because a no-feature baseline already scores F1 0.879 on the imbalanced data.</li>
+        <li>SHAP feature attribution, 26 unit tests, and one-command reproducibility.</li>
+      </ul>
+
+      <h4>Headline results (BBB_Martins, scaffold split)</h4>
+      <div class="table-wrap"><table>
+        <tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th><th>MCC</th></tr>
+        <tr><td>Dummy baseline</td><td>0.500 &plusmn; 0.000</td><td>0.785 &plusmn; 0.026</td><td>0.879 &plusmn; 0.016</td><td>0.000</td></tr>
+        <tr><td>Logistic Regression</td><td>0.910 &plusmn; 0.026</td><td>0.964 &plusmn; 0.011</td><td>0.916 &plusmn; 0.013</td><td>0.562 &plusmn; 0.036</td></tr>
+        <tr class="best"><td>Random Forest</td><td>0.924 &plusmn; 0.024</td><td>0.971 &plusmn; 0.008</td><td>0.916 &plusmn; 0.009</td><td>0.569 &plusmn; 0.016</td></tr>
+        <tr><td>XGBoost</td><td>0.916 &plusmn; 0.022</td><td>0.969 &plusmn; 0.004</td><td>0.920 &plusmn; 0.009</td><td>0.564 &plusmn; 0.012</td></tr>
+      </table></div>
+      <p>On AMES, XGBoost reaches 0.856 &plusmn; 0.003 ROC-AUC on the scaffold split and 0.910 &plusmn; 0.004 on the random split. That gap is the cost of testing on unseen scaffolds.</p>
+
+      <div class="grid2">
+        <figure class="figure"><img src="assets/admet/bbb_martins_model_comparison_light.png" alt="ROC-AUC by model and split on BBB_Martins" loading="lazy"><figcaption>BBB_Martins: ROC-AUC by model and split.</figcaption></figure>
+        <figure class="figure"><img src="assets/admet/ames_model_comparison_light.png" alt="ROC-AUC by model and split on AMES" loading="lazy"><figcaption>AMES: ROC-AUC by model and split.</figcaption></figure>
+      </div>
+      <figure class="figure"><img src="assets/admet/generalization_gap_light.png" alt="Metric difference between random and scaffold split" loading="lazy"><figcaption>Generalization gap: random split minus scaffold split, per metric.</figcaption></figure>
+      <div class="grid2">
+        <figure class="figure"><img src="assets/admet/bbb_martins_descriptor_importance_light.png" alt="Most influential descriptors for BBB penetration" loading="lazy"><figcaption>SHAP: the descriptors that drive BBB predictions.</figcaption></figure>
+        <figure class="figure"><img src="assets/admet/bbb_martins_roc_curves_light.png" alt="ROC curves on BBB_Martins" loading="lazy"><figcaption>ROC curves on BBB_Martins.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills">
+    <h2><span>Skills</span></h2>
+    <p class="sub">The toolbox, grouped by what I use it for.</p>
+    <div class="skills">
+      <div class="bk"><div class="body"><h5>GenAI / LLM</h5><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Vector Databases</span><span class="chip">LLM evaluation</span></div></div>
+      <div class="bk b"><div class="body"><h5>DL &amp; ML</h5><span class="chip">Feature engineering</span><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">Hugging Face</span><span class="chip">Text embeddings</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Random Forest</span></div></div>
+      <div class="bk g"><div class="body"><h5>Backend &amp; Database</h5><span class="chip">Django REST</span><span class="chip">REST APIs</span><span class="chip">Celery</span><span class="chip">Redis</span></div></div>
+      <div class="bk y"><div class="body"><h5>Data</h5><span class="chip">ETL / ELT pipelines</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Pandas</span><span class="chip">NumPy</span></div></div>
+      <div class="bk o"><div class="body"><h5>Cloud &amp; Version Control</h5><span class="chip">AWS: ECS Fargate</span><span class="chip">RDS</span><span class="chip">ElastiCache</span><span class="chip">VPC</span><span class="chip">IAM</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Git</span></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:30px">
+      <h3>Education</h3>
+      <p style="margin:4px 0 0"><b>B.Tech, Biotechnology</b> &ndash; NIT Warangal &middot; CGPA 7.41 &middot; Minor in Management <span style="color:var(--muted)">&nbsp;(Jul 2021 &ndash; May 2025)</span></p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-big">Let&rsquo;s build something.</div>
+    <p style="color:var(--muted);margin:0 0 18px">Open to AI / ML engineer and data scientist roles.</p>
+    <a class="btn y" href="mailto:adithyananuvala001@gmail.com">Email me</a>
+    <a class="btn b" href="https://linkedin.com/in/adithyananuvala">LinkedIn</a>
+    <a class="btn" href="https://github.com/Adithyrao1">GitHub</a>
+    <a class="btn r" href="https://drive.google.com/file/d/1ZmUztlcC47t9LSagfth-M-Nyu4QSzVLA/view?usp=sharing" target="_blank" rel="noopener">Resume (PDF)</a>
+    <p class="small">&copy; Adithya Nanuvala</p>
+  </div>
+</footer>
+
+</body>
+</html>
