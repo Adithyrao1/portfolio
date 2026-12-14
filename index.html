@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adithya Nanuvala | AI / ML Engineer</title>
 <meta name="description" content="AI/ML engineer and data scientist building LLM multi-agent systems, RAG pipelines and the backend that keeps them reliable.">
+<script>
+  // Set the theme before first paint: saved choice, else the OS preference.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,12 +23,18 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><i></i><span>Adithya Nanuvala</span></a>
-    <ul>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme" title="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -113,7 +130,7 @@
       <figure class="figure">
         <svg class="diagram" viewBox="0 0 900 400" role="img" aria-label="Flow diagram of the triage agent with conditional routing">
           <defs>
-            <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1b1b1b"/></marker>
+            <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path class="ah" d="M0 0 L9 4.5 L0 9 z"/></marker>
           </defs>
           <!-- edges -->
           <path class="eg" marker-end="url(#ar)" d="M180 43 L220 43"/>
@@ -297,6 +314,34 @@
     <p class="small">&copy; Adithya Nanuvala</p>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+
+    // Theme toggle, remembered across visits.
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    // Scroll reveal. Skipped for reduced-motion users and old browsers, so content is always visible.
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+
+    var targets = document.querySelectorAll("section > h2, section > .sub, .panel, .skills .bk, .chart");
+    Array.prototype.forEach.call(document.querySelectorAll(".skills .bk"), function (el, i) {
+      el.style.setProperty("--d", (i % 3) * 90 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });   // 0: very tall panels on phones still trigger
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("reveal"); io.observe(el); });
+  })();
+</script>
 
 </body>
 </html>
