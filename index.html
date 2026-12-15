@@ -209,6 +209,7 @@
       <p>120 labeled reports, 6 categories, written separately from the knowledge base so retrieval cannot see the answers. Every method is one tracked MLflow run.</p>
       <div class="chart">
         <div class="barrow"><span>Majority class</span><div class="bricks" style="--c:#a0a5a9;width:17.5%"></div><span>0.175</span></div>
+        <div class="barrow"><span>BART-MNLI zero-shot</span><div class="bricks" style="--c:#fe8a18;width:54.2%"></div><span>0.542</span></div>
         <div class="barrow"><span>bge-small + LogReg</span><div class="bricks" style="--c:#0055bf;width:68.8%"></div><span>0.688</span></div>
         <div class="barrow"><span>MiniLM + LogReg</span><div class="bricks" style="--c:#0055bf;width:70.1%"></div><span>0.701</span></div>
         <div class="barrow"><span>Qwen2.5-7B zero-shot</span><div class="bricks" style="--c:#d01012;width:72.5%"></div><span>0.725</span></div>
@@ -218,9 +219,12 @@
         <tr><td>Majority class</td><td>0.175</td><td>0.050</td><td>all rows</td></tr>
         <tr><td>MiniLM + LogReg</td><td>0.701</td><td>0.702 &plusmn; 0.021</td><td>5-fold CV, 10 seeds</td></tr>
         <tr><td>bge-small + LogReg</td><td>0.688</td><td>0.686 &plusmn; 0.031</td><td>5-fold CV, 10 seeds</td></tr>
+        <tr><td>BART-large-MNLI zero-shot (NLI)</td><td>0.542</td><td>0.621</td><td>single run</td></tr>
+        <tr><td>BART-large-MNLI, <code>other</code> dropped</td><td>0.667</td><td>0.664</td><td>single run (ablation)</td></tr>
         <tr class="best"><td>Qwen2.5-7B zero-shot (local)</td><td>0.725</td><td>0.773</td><td>single run</td></tr>
       </table></div>
       <div class="callout"><b>Honest read:</b> the LLM leg is one deterministic pass with no seed spread, so it is roughly on par with the embedding baseline, not a clear win. It predicted <code>other</code> for 13 reports (a class absent from the eval set) because the prompt only lists the label names. That is the next experiment.</div>
+      <div class="callout"><b>NLI vs LLM:</b> I also tried <code>facebook/bart-large-mnli</code>, which scores each category as a hypothesis (&ldquo;This incident was caused by a database problem.&rdquo;). With the same 7 labels as Qwen it reached only 0.542, 18 points lower (McNemar p = 0.0001), largely because the catch-all &ldquo;something else&rdquo; hypothesis took 30 of 120 predictions. Dropping <code>other</code> lifts it to 0.667, still below Qwen and the MiniLM baseline. It is 12x faster than Qwen on CPU, but MiniLM + LogReg is faster still and more accurate, so NLI does not earn a place here.</div>
       <div class="grid2">
         <figure class="figure"><img src="assets/mlflow/01-experiment-metric-charts.png" alt="MLflow experiment metric charts" loading="lazy"><figcaption>MLflow: metrics across runs.</figcaption></figure>
         <figure class="figure"><img src="assets/mlflow/03-compare-runs-metrics-table.png" alt="MLflow compare runs table" loading="lazy"><figcaption>MLflow: side-by-side run comparison.</figcaption></figure>

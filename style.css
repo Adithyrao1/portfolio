@@ -233,6 +233,7 @@ footer p.small { color: var(--muted); font-size: 14px; margin-top: 14px; }
   .chart .barrow:nth-child(2) .bricks { transition-delay: 0s, .12s; }   /* filter, clip-path */
   .chart .barrow:nth-child(3) .bricks { transition-delay: 0s, .24s; }
   .chart .barrow:nth-child(4) .bricks { transition-delay: 0s, .36s; }
+  .chart .barrow:nth-child(5) .bricks { transition-delay: 0s, .48s; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
